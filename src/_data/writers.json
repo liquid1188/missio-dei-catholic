@@ -45,15 +45,16 @@
   "name": "John Tuttle",
   "slug": "john-tuttle",
   "bio": "Catholic. Husband. Father. Editorial assistsnt at Midwest Theological Forum. Published by Catholic World Report, University Bookman, Starting Points Journal, Voyage Comics, etc. Has contributed to several books.",
-  "photo": null,
+  "photo": "/assets/writers/john-tuttle.jpg",
   "handle": "johntuttle479089"
  },
  {
   "name": "Chantal LaFortune",
   "slug": "chantal-lafortune",
   "bio": "Co-founder of Heavenly Chant and writer for Missio Dei. Editor of several books. Author of several poems published with the Society of Classical Poets. Graduate of Holy Apostles College & Seminary with BA degrees in Theology and English.",
-  "photo": null,
-  "handle": "chantallafortune"
+  "photo": "/assets/writers/chantal-lafortune.jpg",
+  "handle": "chantallafortune",
+  "art": true
  },
  {
   "name": "Christina M. Sorrentino",
@@ -66,21 +67,21 @@
   "name": "Jenny duBay",
   "slug": "jenny-dubay",
   "bio": "Catholic author, speaker, and trauma-informed coach. https://www.jennydubay.com and https://www.createsoulspace.org,",
-  "photo": null,
+  "photo": "/assets/writers/jenny-dubay.jpg",
   "handle": "jennydubay"
  },
  {
   "name": "Judson Carroll",
   "slug": "judson-carroll",
   "bio": "Herbalist and Folk Artist from the mountains of NC, author of 15 books (so far) and podcaster judsoncarroll.com southernappalachianherbs.blogspot.com",
-  "photo": null,
+  "photo": "/assets/writers/judson-carroll.jpg",
   "handle": "judsoncarroll"
  },
  {
   "name": "Dave DuBay",
   "slug": "dave-dubay",
   "bio": "Dave is a social worker and lives with his wife in Florida.",
-  "photo": null,
+  "photo": "/assets/writers/dave-dubay.jpg",
   "handle": "davedubay1"
  },
  {
@@ -88,7 +89,8 @@
   "slug": "andrew-mcgovern-th-d",
   "bio": "Doctor of Theology, Catholic Theologian, Thomist. Professor of Spiritual Theology. Husband of one and Father of eight. Devotee of Garrigou. Currently writing: The Interior Life of the Blessed Virgin Mary.",
   "photo": "/assets/writers/andrew-mcgovern-th-d.jpg",
-  "handle": "athomist"
+  "handle": "athomist",
+  "art": true
  },
  {
   "name": "Phillip Hadden",
@@ -116,21 +118,24 @@
   "slug": "simple-man",
   "bio": "Catholic. Ushering in a new era of Christian masculinity. Helping men become the leaders God is calling them to be.",
   "photo": "/assets/writers/simple-man.jpg",
-  "handle": "simplemen"
+  "handle": "simplemen",
+  "art": true
  },
  {
   "name": "veronicæ",
   "slug": "veronic",
   "bio": "Letter-writer. Discalced Carmelite in exile. I will allure her, and will lead her into the wilderness: and I will speak to her heart. (Osee 2, 14)🔥Ite, Missa est.",
   "photo": "/assets/writers/veronic.jpg",
-  "handle": "veronicae"
+  "handle": "veronicae",
+  "art": true
  },
  {
   "name": "Grace McCormick",
   "slug": "grace-mccormick",
   "bio": "Hi! I’m Grace McCormick. I’m currently studying theology at Holy Apostles College & Seminary. My favorite topics include marriage and human dignity. I work in Catholic education!",
-  "photo": "/assets/writers/grace-mccormick.jpg",
-  "handle": "grace13noelle"
+  "photo": null,
+  "handle": "grace13noelle",
+  "noPhoto": true
  },
  {
   "name": "Thad Cardine",
@@ -157,8 +162,9 @@
   "name": "Cameron Daly",
   "slug": "cameron-daly",
   "bio": "I'm a religion and language arts teacher at a Catholic school, and I have my BA in theology/philosophy and MA in theology > Thomistic studies (both from Holy Apostles College & Seminary).",
-  "photo": "/assets/writers/cameron-daly.jpg",
-  "handle": "theologysquirrel"
+  "photo": null,
+  "handle": "theologysquirrel",
+  "noPhoto": true
  },
  {
   "name": "Siena Beckman",

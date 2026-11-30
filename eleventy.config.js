@@ -10,6 +10,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("writer", (name, writers) => (writers || []).find((w) => w.name === name) || null);
   eleventyConfig.addFilter("byKind", (posts, kind) => (posts || []).filter((p) => p.kind === kind));
   eleventyConfig.addFilter("mins", (s) => { const n = parseInt(s, 10) || 0; return n >= 60 ? Math.round(n / 60) + " min" : n + " sec"; });
+  eleventyConfig.addFilter("faces", (w) => (w || []).filter((x) => !x.art));
   eleventyConfig.addFilter("withPhoto", (w) => (w || []).filter((x) => x.photo && x.name !== "Missio Dei Catholic"));
   return { dir: { input: "src", output: "_site" }, pathPrefix: process.env.PATH_PREFIX || "/" };
 }

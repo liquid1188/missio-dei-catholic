@@ -92,7 +92,7 @@ permalink: /
       <p>A priest, a deacon, theologians, teachers, and parents, each writing in their own voice within the teaching of the Church.</p>
     </div>
     <ul class="faces">
-      {%- for w in writers | withPhoto | limit(12) %}
+      {%- for w in writers | withPhoto | faces | limit(12) %}
       <li data-reveal><a href="{{ '/about/' | url }}#{{ w.slug }}"><img src="{{ w.photo | url }}" alt="" width="400" height="400" loading="lazy"><span>{{ w.name }}</span></a></li>
       {%- endfor %}
     </ul>

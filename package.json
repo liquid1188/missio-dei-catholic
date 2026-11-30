@@ -4,7 +4,8 @@
   "description": "Design proposal by Lickity Split Web Design. Not yet approved by Missio Dei. Hidden from search engines.",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve"
+    "start": "eleventy --serve",
+    "sync": "node scripts/sync.mjs"
   },
   "repository": {
     "type": "git",
@@ -21,7 +22,8 @@
     "@11ty/eleventy": "^3.1.8",
     "@fontsource/alegreya": "^5.3.0",
     "@fontsource/alegreya-sc": "^5.3.0",
-    "@fontsource/source-serif-4": "^5.3.1"
+    "@fontsource/source-serif-4": "^5.3.1",
+    "sharp": "^0.35.6"
   },
   "type": "module"
 }
