@@ -1,0 +1,16 @@
+---
+layout: page.njk
+title: Reading
+section: reading
+kicker: Sent this month
+intro: Gospel reflections, essays, devotions, and the occasional Friday recipe from the writers of Missio Dei.
+---
+<section class="wrap list-wrap">
+  <div class="chips" role="group" aria-label="Show">
+    <button type="button" class="chip on" data-filter="">Everything</button>
+    {%- set kinds = [] %}{% for p in posts %}{% if not (p.kind in kinds) %}{% set kinds = (kinds.push(p.kind), kinds) %}{% endif %}{% endfor %}
+    {%- for k in kinds %}<button type="button" class="chip" data-filter="{{ k }}">{{ k }}</button>{% endfor %}
+  </div>
+  {% set list = posts %}{% include "postlist.njk" %}
+  <p class="more"><a href="{{ site.substack }}/archive">Older writing in the full archive</a></p>
+</section>

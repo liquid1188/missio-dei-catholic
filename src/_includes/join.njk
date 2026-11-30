@@ -1,0 +1,6 @@
+<form class="join" action="{{ site.subscribe }}" method="get">
+  <label class="sr" for="join-email-{{ joinId or 'h' }}">Email address</label>
+  <input id="join-email-{{ joinId or 'h' }}" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+  <button type="submit">Subscribe free</button>
+</form>
+<p class="join-note">Join over {{ site.subscribers }} readers. Free, every day.</p>

@@ -3,9 +3,11 @@ layout: base.njk
 permalink: /
 ---
 {%- from "stamp.njk" import postmark -%}
+{%- from "postcard.njk" import byline -%}
 {%- set withCover = [] %}{% for p in posts %}{% if p.cover %}{% set withCover = (withCover.push(p), withCover) %}{% endif %}{% endfor %}
 {%- set lead = withCover[0] %}
-{%- set writers = [] %}{% for p in posts %}{% if not (p.author in writers) %}{% set writers = (writers.push(p.author), writers) %}{% endif %}{% endfor %}
+{%- set novena = episodes[0] %}
+{%- set talks = [] %}{% for e in episodes %}{% if (e.duration | int) > 1200 and talks.length < 3 %}{% set talks = (talks.push(e), talks) %}{% endif %}{% endfor %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-seal" data-reveal>
@@ -16,44 +18,109 @@ permalink: /
       <h1>Missio Dei</h1>
       <p class="verse">&ldquo;Go ye into the whole world, and preach the gospel to every creature.&rdquo; <cite>Mark 16:15</cite></p>
       <p class="lede">Daily Gospel reflections, essays, and catechesis from a network of Catholic writers, dedicated to proclaiming the good news of Jesus Christ.</p>
-      <form class="join" action="{{ site.subscribe }}" method="get">
-        <label class="sr" for="join-email">Email address</label>
-        <input id="join-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-        <button type="submit">Subscribe free</button>
-      </form>
-      <p class="join-note">Join over {{ site.subscribers }} readers. <a href="{{ site.donate }}">Give to the Evangelization Fund</a></p>
+      {% include "join.njk" %}
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="today" data-reveal>
+      <p class="today-label">Advent begins<span>Pray with us from November 30 until Christmas Eve</span></p>
+      <div class="today-body">
+        <h2><a href="{{ '/podcast/' | url }}#ep-1">{{ novena.title | replace("Advent Devotion: ", "") }}</a></h2>
+        <audio controls preload="none" src="{{ novena.audio }}"></audio>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sent" id="sent" aria-labelledby="h-sent">
   <div class="wrap">
-    <div class="sent-head" data-reveal>
+    <div class="sec-head" data-reveal>
       <h2 id="h-sent">Sent this week</h2>
-      <p>New writing nearly every day from {{ writers.length }} Catholic writers, in full on the Missio Dei Substack.</p>
+      <p>New writing nearly every day from Catholic writers, here on the site or in your inbox.</p>
     </div>
     <div class="sent-grid">
       <article class="lead" data-reveal>
-        <a class="lead-img" href="{{ lead.url }}"><img src="{{ lead.cover | url }}" alt="" width="1200" height="1500" decoding="async"></a>
+        <a class="lead-img" href="{{ ('/p/' + lead.slug + '/') | url }}"><img src="{{ lead.cover | url }}" alt="" width="1200" height="1500" decoding="async"></a>
         <div class="lead-stamp">{{ postmark(lead.date, "Today", 92) }}</div>
         <p class="kind">{{ lead.kind }}</p>
-        <h3><a href="{{ lead.url }}">{{ lead.title }}</a></h3>
+        <h3><a href="{{ ('/p/' + lead.slug + '/') | url }}">{{ lead.title }}</a></h3>
         <p class="sub">{{ lead.sub }}</p>
-        <p class="by">{{ lead.author }}</p>
+        <p class="meta">{{ byline(lead.author, writers) }}<span>{{ lead.minutes }} min read</span></p>
       </article>
       <ol class="dispatches">
-        {%- for p in posts %}{% if p.slug != lead.slug and loop.index0 < 8 %}
+        {%- set n = 0 %}{% for p in posts %}{% if p.slug != lead.slug and not p.audio and n < 6 %}{% set n = n + 1 %}
         <li data-reveal>
           <span class="d-stamp">{{ postmark(p.date, "Sent", 58) }}</span>
           <div>
-            <p class="kind">{{ p.kind }}{% if p.audio %} · <span class="aud">Listen</span>{% endif %}</p>
-            <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
-            <p class="by">{{ p.author }}</p>
+            <p class="kind">{{ p.kind }}</p>
+            <h3><a href="{{ ('/p/' + p.slug + '/') | url }}">{{ p.title }}</a></h3>
+            <p class="meta">{{ byline(p.author, writers) }}<span>{{ p.minutes }} min</span></p>
           </div>
         </li>
         {%- endif %}{% endfor %}
       </ol>
     </div>
-    <p class="sent-more"><a href="{{ site.substack }}/archive">Read the full archive</a></p>
+    <p class="more"><a href="{{ '/reading/' | url }}">Everything we've sent</a></p>
+  </div>
+</section>
+
+<section class="pod-band" aria-labelledby="h-pod">
+  <div class="wrap pod-grid">
+    <div class="pod-intro" data-reveal>
+      <div>
+        <p class="eyebrow">The podcast</p>
+        <h2 id="h-pod">Conversations on Scripture, saints, and the questions Catholics ask</h2>
+        <p class="more light"><a href="{{ '/podcast/' | url }}">All {{ episodes.length }} episodes</a></p>
+      </div>
+    </div>
+    <ol class="episodes">
+      {%- for e in talks %}
+      <li data-reveal>
+        <p class="ep-meta">{{ e.date | longDate }} · {{ e.duration | mins }}</p>
+        <h3>{{ e.title }}</h3>
+        <audio controls preload="none" src="{{ e.audio }}"></audio>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="writers-band" aria-labelledby="h-writers">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="h-writers">The writers</h2>
+      <p>A priest, a deacon, theologians, teachers, and parents, each writing in their own voice within the teaching of the Church.</p>
+    </div>
+    <ul class="faces">
+      {%- for w in writers | withPhoto | limit(12) %}
+      <li data-reveal><a href="{{ '/about/' | url }}#{{ w.slug }}"><img src="{{ w.photo | url }}" alt="" width="400" height="400" loading="lazy"><span>{{ w.name }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="{{ '/about/' | url }}#writers">Meet all {{ (writers | withPhoto).length }} writers</a></p>
+  </div>
+</section>
+
+<section class="store-band" aria-labelledby="h-store">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="h-store">Gifts of faith</h2>
+      <p>Handmade rosaries, Latin Mass veils, holy cards, and books. Every purchase supports the ministry.</p>
+    </div>
+    <ul class="shelf">
+      {%- for s in store %}{% if s.id in ['1851981202','1851602757','4393312836','4437239682'] %}
+      <li data-reveal><a href="{{ '/store/' | url }}#item-{{ s.id }}"><img src="{{ s.img | url }}" alt="" width="540" height="540" loading="lazy"><span class="s-title">{{ s.title }}</span><span class="s-price">${{ s.price }}</span></a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    <p class="more"><a href="{{ '/store/' | url }}">Visit the store</a></p>
+  </div>
+</section>
+
+<section class="give-band" aria-labelledby="h-give">
+  <div class="wrap give-grid" data-reveal>
+    <div>
+      <h2 id="h-give">The Evangelization Fund</h2>
+      <p>Missio Dei is a 501(c)(3) nonprofit. Gifts support the daily writing, the podcast, and the work of the ministry. All donations are tax-deductible.</p>
+    </div>
+    <a class="btn gold" href="{{ '/give/' | url }}">Give to the fund</a>
   </div>
 </section>

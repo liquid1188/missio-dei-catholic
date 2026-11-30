@@ -1,0 +1,21 @@
+---
+layout: page.njk
+title: Missio Dei Store
+section: store
+kicker: Gifts of faith
+intro: Handmade rosaries, Latin Mass veils, holy cards, and books. Free shipping on orders over $35, and every purchase supports the ministry.
+---
+<section class="wrap list-wrap">
+  <ul class="store-grid">
+  {%- for s in store %}
+    <li id="item-{{ s.id }}" data-reveal>
+      <img src="{{ s.img | url }}" alt="{{ s.title }}" width="540" height="540" loading="lazy">
+      <p class="kind">{{ s.cat }}</p>
+      <h2>{{ s.title }}</h2>
+      <p class="s-desc">{{ s.desc }}</p>
+      <p class="s-buy"><span class="s-price">${{ s.price }}</span>{% if s.was %}<s>${{ s.was }}</s>{% endif %}<a class="btn" href="{{ s.url }}">Buy</a></p>
+    </li>
+  {%- endfor %}
+  </ul>
+  <p class="fine">Orders are filled through the Missio Dei Etsy shop.</p>
+</section>

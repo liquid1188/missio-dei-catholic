@@ -1,0 +1,25 @@
+---
+layout: page.njk
+title: The Missio Dei Podcast
+section: podcast
+kicker: Listen
+intro: Interviews, teaching, and devotions on Scripture, the saints, and the life of faith. Play any episode right here.
+---
+<section class="wrap list-wrap">
+  <div class="pod-top">
+    <img src="{{ '/assets/podcast/cover.jpg' | url }}" alt="Missio Dei Catholic podcast cover" width="900" height="900">
+    <div>
+      <p class="pod-count">{{ episodes.length }} episodes</p><p>From the Missio Dei writers and their guests. New episodes arrive with the newsletter.</p>
+    </div>
+  </div>
+  <ol class="ep-list">
+  {%- for e in episodes %}
+    <li id="ep-{{ loop.index }}" data-reveal>
+      <p class="ep-meta">{{ e.date | longDate }} · {{ e.duration | mins }}</p>
+      <h2>{{ e.title }}</h2>
+      {% if e.summary %}<p class="ep-sum">{{ e.summary | truncate(220) }}</p>{% endif %}
+      <audio controls preload="none" src="{{ e.audio }}"></audio>
+    </li>
+  {%- endfor %}
+  </ol>
+</section>

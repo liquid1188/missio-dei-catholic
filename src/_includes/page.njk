@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<header class="page-head">
+  <div class="wrap">
+    {% if kicker %}<p class="eyebrow">{{ kicker }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if intro %}<p class="page-intro">{{ intro }}</p>{% endif %}
+  </div>
+</header>
+{{ content | safe }}
