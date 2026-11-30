@@ -46,9 +46,24 @@ await step("posts", async () => {
   log(`posts: ${items(xml).length} in feed, ${added} new covers`);
 });
 
-// 2. Podcast episodes
+// 2. Podcast episodes. Substack's podcast feed sometimes refuses cloud servers;
+// then new episodes are taken from the newsletter feed, which carries the audio too.
 await step("podcast", async () => {
-  const xml = await get(PODCAST);
+  const xml = await get(PODCAST).catch((e) => {
+    const eps = readJSON("src/_data/episodes.json");
+    const have = new Set(eps.map((x) => x.link));
+    const fresh = items(fs.readFileSync("source/feed.xml", "utf8"))
+      .filter((it) => /<enclosure[^>]+type="audio/.test(it) && !have.has(tag(it, "link")))
+      .map((it) => ({
+        title: tag(it, "title"), date: tag(it, "pubDate"), duration: "",
+        audio: (it.match(/<enclosure url="([^"]+)"[^>]*type="audio/) || [])[1],
+        link: tag(it, "link"), summary: text(tag(it, "description")).slice(0, 400), image: null,
+      }));
+    writeJSON("src/_data/episodes.json", [...fresh, ...eps].sort((a, b) => new Date(b.date) - new Date(a.date)));
+    log(`podcast: feed refused (${e.message}); added ${fresh.length} from the newsletter feed`);
+    return null;
+  });
+  if (xml === null) return;
   const eps = items(xml).map((it) => ({
     title: tag(it, "title"),
     date: tag(it, "pubDate"),

@@ -15,7 +15,7 @@ intro: Interviews, teaching, and devotions on Scripture, the saints, and the lif
   <ol class="ep-list">
   {%- for e in episodes %}
     <li id="ep-{{ loop.index }}" data-reveal>
-      <p class="ep-meta">{{ e.date | longDate }} · {{ e.duration | mins }}</p>
+      <p class="ep-meta">{{ e.date | longDate }}{% if e.duration %} · {{ e.duration | mins }}{% endif %}</p>
       <h2>{{ e.title }}</h2>
       {% if e.summary %}<p class="ep-sum">{{ e.summary | truncate(220) }}</p>{% endif %}
       <audio controls preload="none" src="{{ e.audio }}"></audio>

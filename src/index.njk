@@ -76,7 +76,7 @@ permalink: /
     <ol class="episodes">
       {%- for e in talks %}
       <li data-reveal>
-        <p class="ep-meta">{{ e.date | longDate }} · {{ e.duration | mins }}</p>
+        <p class="ep-meta">{{ e.date | longDate }}{% if e.duration %} · {{ e.duration | mins }}{% endif %}</p>
         <h3>{{ e.title }}</h3>
         <audio controls preload="none" src="{{ e.audio }}"></audio>
       </li>
