@@ -31,6 +31,7 @@ a{color:var(--crimson)}
 /* Masthead */
 .masthead{background:var(--night);border-bottom:1px solid rgba(210,168,74,.35)}
 .mast-row{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand img{border-radius:50%}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:700 23px/1 var(--caps);letter-spacing:.06em}
 .nav{display:flex;gap:26px;align-items:center}
 .nav a{color:#e9e3d3;text-decoration:none;font:500 17px/1 var(--display)}
