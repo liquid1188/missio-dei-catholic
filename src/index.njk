@@ -1,0 +1,59 @@
+---
+layout: base.njk
+permalink: /
+---
+{%- from "stamp.njk" import postmark -%}
+{%- set withCover = [] %}{% for p in posts %}{% if p.cover %}{% set withCover = (withCover.push(p), withCover) %}{% endif %}{% endfor %}
+{%- set lead = withCover[0] %}
+{%- set writers = [] %}{% for p in posts %}{% if not (p.author in writers) %}{% set writers = (writers.push(p.author), writers) %}{% endif %}{% endfor %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-seal" data-reveal>
+      <div class="seal-crop"><img src="{{ '/assets/brand/seal-640.webp' | url }}" alt="The Missio Dei seal: the Sacred Heart crowned with thorns beneath a cross, ringed with the words Missio Dei and Mark 16:15" width="640" height="640" fetchpriority="high"></div>
+    </div>
+    <div class="hero-text" data-reveal>
+      <p class="eyebrow">A nonprofit Catholic ministry</p>
+      <h1>Missio Dei</h1>
+      <p class="verse">&ldquo;Go ye into the whole world, and preach the gospel to every creature.&rdquo; <cite>Mark 16:15</cite></p>
+      <p class="lede">Daily Gospel reflections, essays, and catechesis from a network of Catholic writers, dedicated to proclaiming the good news of Jesus Christ.</p>
+      <form class="join" action="{{ site.subscribe }}" method="get">
+        <label class="sr" for="join-email">Email address</label>
+        <input id="join-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit">Subscribe free</button>
+      </form>
+      <p class="join-note">Join over {{ site.subscribers }} readers. <a href="{{ site.donate }}">Give to the Evangelization Fund</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sent" id="sent" aria-labelledby="h-sent">
+  <div class="wrap">
+    <div class="sent-head" data-reveal>
+      <h2 id="h-sent">Sent this week</h2>
+      <p>New writing nearly every day from {{ writers.length }} Catholic writers, in full on the Missio Dei Substack.</p>
+    </div>
+    <div class="sent-grid">
+      <article class="lead" data-reveal>
+        <a class="lead-img" href="{{ lead.url }}"><img src="{{ lead.cover | url }}" alt="" width="1200" height="1500" decoding="async"></a>
+        <div class="lead-stamp">{{ postmark(lead.date, "Today", 92) }}</div>
+        <p class="kind">{{ lead.kind }}</p>
+        <h3><a href="{{ lead.url }}">{{ lead.title }}</a></h3>
+        <p class="sub">{{ lead.sub }}</p>
+        <p class="by">{{ lead.author }}</p>
+      </article>
+      <ol class="dispatches">
+        {%- for p in posts %}{% if p.slug != lead.slug and loop.index0 < 8 %}
+        <li data-reveal>
+          <span class="d-stamp">{{ postmark(p.date, "Sent", 58) }}</span>
+          <div>
+            <p class="kind">{{ p.kind }}{% if p.audio %} · <span class="aud">Listen</span>{% endif %}</p>
+            <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+            <p class="by">{{ p.author }}</p>
+          </div>
+        </li>
+        {%- endif %}{% endfor %}
+      </ol>
+    </div>
+    <p class="sent-more"><a href="{{ site.substack }}/archive">Read the full archive</a></p>
+  </div>
+</section>

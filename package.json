@@ -1,0 +1,27 @@
+{
+  "name": "missio-dei-catholic",
+  "version": "1.0.0",
+  "description": "Design proposal by Lickity Split Web Design. Not yet approved by Missio Dei. Hidden from search engines.",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liquid1188/missio-dei-catholic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/liquid1188/missio-dei-catholic/issues"
+  },
+  "homepage": "https://github.com/liquid1188/missio-dei-catholic#readme",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/alegreya-sc": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1"
+  },
+  "type": "module"
+}

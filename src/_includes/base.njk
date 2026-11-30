@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-vp>
+<title>{% if title %}{{ title }} · {% endif %}{{ site.fullName }}</title>
+<meta name="description" content="{{ description or site.description }}">
+{% if site.setupMode %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="#0d1d36">
+<link rel="icon" href="{{ '/favicon.png' | url }}">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | url }}">
+<link rel="preload" href="{{ '/assets/fonts/alegreya-latin-800-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}?v={{ buildId }}">
+</head>
+<body>
+{% if site.setupMode %}<div class="proposal">Design proposal for Missio Dei Catholic by Lickity Split Web Design. Not yet approved by Missio Dei.</div>{% endif %}
+<header class="masthead">
+  <div class="wrap mast-row">
+    <a class="brand" href="{{ '/' | url }}"><img src="{{ '/assets/brand/seal-160.webp' | url }}" alt="" width="44" height="44"><span>Missio Dei</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="{{ '/' | url }}#sent">Reading</a>
+      <a href="{{ site.substack }}/s/daily-gospel-reflections">Daily Gospel</a>
+      <a href="{{ site.substack }}/podcast">Podcast</a>
+      <a href="{{ site.substack }}/about">About</a>
+      <a href="{{ site.store }}">Store</a>
+      <a class="nav-give" href="{{ site.donate }}">Give</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <p class="foot-name">Missio Dei Inc.</p>
+      <p class="foot-note">A 501(c)(3) nonprofit Catholic ministry. All donations are tax-deductible.</p>
+    </div>
+    <p class="foot-verse">&ldquo;Go ye into the whole world, and preach the gospel to every creature.&rdquo; <span>Mark 16:15</span></p>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Missio Dei</span>
+    <button class="desk-toggle" type="button" data-desktop>View desktop version</button>
+    <a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a>
+  </div>
+</footer>
+<script src="{{ '/assets/js/site.js' | url }}?v={{ buildId }}" defer></script>
+</body>
+</html>

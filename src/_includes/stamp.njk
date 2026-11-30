@@ -1,0 +1,14 @@
+{#- Postmark: every piece Missio Dei publishes is "sent" (missio). Gold double ring, the day in the centre, cancellation waves. -#}
+{%- macro postmark(date, label="Sent", size=92) -%}
+<svg class="postmark" viewBox="0 0 150 92" width="{{ size * 150 / 92 }}" height="{{ size }}" aria-hidden="true">
+  <defs><path id="pm-arc-{{ date | day }}{{ date | mon }}" d="M 15 46 a 31 31 0 1 1 62 0"/></defs>
+  <circle cx="46" cy="46" r="42" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <circle cx="46" cy="46" r="35" fill="none" stroke="currentColor" stroke-width="1"/>
+  <text font-size="9.5" letter-spacing="2.2" fill="currentColor"><textPath href="#pm-arc-{{ date | day }}{{ date | mon }}" startOffset="50%" text-anchor="middle">MISSIO DEI · {{ label | upper }}</textPath></text>
+  <text x="46" y="55" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">{{ date | day }}</text>
+  <text x="46" y="70" text-anchor="middle" font-size="10" letter-spacing="2" fill="currentColor">{{ date | mon | upper }}</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="M92 30 q7 -5 14 0 t14 0 t14 0 t14 0"/><path d="M92 42 q7 -5 14 0 t14 0 t14 0 t14 0"/><path d="M92 54 q7 -5 14 0 t14 0 t14 0 t14 0"/><path d="M92 66 q7 -5 14 0 t14 0 t14 0 t14 0"/>
+  </g>
+</svg>
+{%- endmacro -%}
