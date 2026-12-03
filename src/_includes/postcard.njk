@@ -1,1 +1,0 @@
-{%- macro byline(name, writers) -%}{%- set w = name | writer(writers) -%}<span class="byline">{% if w and w.photo %}<img src="{{ w.photo | url }}" alt="" width="28" height="28" loading="lazy">{% endif %}<span>{{ name }}</span></span>{%- endmacro -%}

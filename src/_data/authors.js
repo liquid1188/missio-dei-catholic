@@ -2,6 +2,8 @@
 import fs from "node:fs";
 const writers = JSON.parse(fs.readFileSync("src/_data/writers.json", "utf8"));
 const books = JSON.parse(fs.readFileSync("src/_data/books.json", "utf8"));
+// Bios are written for this site and name only Missio Dei books.
+const bios = JSON.parse(fs.readFileSync("src/_data/bios.json", "utf8"));
 const key = (n) => n.replace(/,.*$/, "").replace(/^(Fr\.|Dr\.)\s+/, "").trim().toLowerCase();
 
 export default function () {
@@ -18,7 +20,7 @@ export default function () {
     const w = writers.find((x) => key(x.name) === key(c.name)) || {};
     const parts = c.name.replace(/,.*$/, "").replace(/^(Fr\.|Dr\.)\s+/, "").split(" ");
     const initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    return { ...c, initials, name: w.name || c.name, slug: w.slug, photo: w.art ? null : w.photo, bio: w.bio || "" };
+    return { ...c, initials, name: w.name || c.name, slug: w.slug, photo: w.art ? null : w.photo, bio: bios[w.name || c.name] ?? bios[c.name] ?? "" };
   }).map((a) => ({ ...a, editor: books.some((b) => (b.editors || "").includes(a.name)) }))
     .sort((a, b) => (b.editor - a.editor) || (b.books.length - a.books.length) || (!!b.photo - !!a.photo));
 }

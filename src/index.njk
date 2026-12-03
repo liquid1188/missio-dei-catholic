@@ -3,17 +3,16 @@ layout: base.njk
 permalink: /
 ---
 {%- from "book.njk" import book -%}
-{%- from "stamp.njk" import postmark -%}
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-seal" data-reveal>
-      <div class="seal-crop"><img src="{{ '/assets/brand/seal-640.webp' | url }}" alt="The Missio Dei seal: the Sacred Heart crowned with thorns beneath a cross" width="640" height="640" fetchpriority="high"></div>
-    </div>
-    <div class="hero-text" data-reveal>
+        <div class="hero-text" data-reveal>
       <p class="eyebrow">Missio Dei Catholic</p>
       <h1>Books for prayer and study</h1>
-      <p class="lede">Missio Dei is a team of Catholic writers. Together we write books on the Eucharist and the Rosary, and a free newsletter of daily Gospel reflections.</p>
-      <p class="hero-buy"><a class="btn gold" href="#h-books">See the books</a><a class="btn ghost light" href="{{ site.substack }}">Read the newsletter</a></p>
+      <p class="lede">Missio Dei publishes Catholic books written together by its team of writers, on the Eucharist, the Rosary, and the life of prayer.</p>
+      <p class="hero-buy"><a class="btn gold" href="#h-books">See the books</a><a class="btn ghost light" href="{{ '/writers/' | url }}">Meet the writers</a></p>
+    </div>
+    <div class="hero-covers" data-reveal>
+      {%- for b in books %}<a href="#{{ b.slug }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}"{% if loop.first %} fetchpriority="high"{% endif %}></a>{% endfor %}
     </div>
   </div>
 </section>
@@ -27,40 +26,13 @@ permalink: /
     <div class="book-list">
       {%- for b in books %}{{ book(b) }}{% endfor %}
     </div>
-    <p class="more"><a href="{{ '/books/' | url }}">More about the books and the writers</a></p>
+    <p class="more"><a href="{{ '/writers/' | url }}">Meet the writers behind the books</a></p>
   </div>
 </section>
 
-<section class="news-band" aria-labelledby="h-news">
-  <div class="wrap news-grid">
-    <div data-reveal>
-      <p class="eyebrow">The newsletter</p>
-      <h2 id="h-news">Daily Gospel reflections, free in your inbox</h2>
-      <p class="lede">Missio Dei writes on Substack nearly every day. Read it there, or have it sent to you.</p>
-      {% include "join.njk" %}
-    </div>
-    <ol class="dispatches light">
-      {%- set n = 0 %}{% for p in posts %}{% if not p.audio and n < 4 %}{% set n = n + 1 %}
-      <li data-reveal>
-        <span class="d-stamp">{{ postmark(p.date, "Sent", 58) }}</span>
-        <div><p class="kind">{{ p.kind }}</p><h3><a href="{{ p.url }}">{{ p.title }}</a></h3><p class="meta">{{ p.author }}</p></div>
-      </li>
-      {%- endif %}{% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="store-band" aria-labelledby="h-store">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="h-store">From the Etsy shop</h2>
-      <p>Handmade rosaries, veils, and holy cards. Every purchase supports the ministry.</p>
-    </div>
-    <ul class="shelf">
-      {%- set cats = [] %}{% for s in store %}{% if s.cat != "Books" and s.cat not in cats and cats.length < 4 %}{% set cats = (cats.push(s.cat), cats) %}
-      <li data-reveal><a href="{{ s.url }}"><img src="{{ s.img | url }}" alt="" width="540" height="540" loading="lazy"><span class="s-title">{{ s.title }}</span><span class="s-price">${{ s.price }}</span></a></li>
-      {%- endif %}{% endfor %}
-    </ul>
-    <p class="more"><a href="{{ '/store/' | url }}">See everything in the shop</a></p>
+<section class="substack-line" aria-label="The newsletter">
+  <div class="wrap sub-row" data-reveal>
+    <p>Missio Dei also writes daily Gospel reflections and essays on Substack.</p>
+    <a class="btn ghost light" href="{{ site.substack }}">Read Missio Dei on Substack</a>
   </div>
 </section>
