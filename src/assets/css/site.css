@@ -239,7 +239,8 @@ audio{width:100%;max-width:420px;height:40px}
 .foot-verse{font:italic 500 20px/1.45 var(--display);color:#f3eee2;margin:0}
 .foot-verse span{display:block;font:500 14px var(--caps);font-style:normal;letter-spacing:.08em;color:var(--gold);margin-top:6px}
 .foot-base{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(210,168,74,.25);font-size:14px}
-.foot-base a{color:var(--gold)}
+.foot-base a{color:#e9e3d3}
+.foot-base a:hover{color:#fff}
 .desk-toggle{display:none;background:none;border:1px solid rgba(210,168,74,.5);color:#e9e3d3;font:500 14px var(--text);padding:6px 12px;cursor:pointer}
 
 /* Reveal */
