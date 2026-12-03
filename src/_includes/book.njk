@@ -1,0 +1,21 @@
+{#- One Missio Dei book: cover, credits, description, where to buy. -#}
+{%- macro book(b, full=false) -%}
+<article class="book" id="{{ b.slug }}">
+  <a class="book-cover" href="{{ b.buy[0].url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}" loading="lazy"></a>
+  <div class="book-text">
+    <p class="kind">{{ b.year }}{% if b.publisher %} · {{ b.publisher }}{% endif %}</p>
+    <h3>{{ b.title }}</h3>
+    {% if b.subtitle %}<p class="book-sub">{{ b.subtitle }}</p>{% endif %}
+    <p class="credits">{% if b.editors %}Edited by {{ b.editors }}. {% endif %}Foreword by {{ b.foreword }}{% if b.foreword[b.foreword.length-1] != "." %}.{% endif %}</p>
+    {% if b.note %}<p class="book-note">{{ b.note }}</p>{% endif %}
+    <p class="book-blurb">{{ b.blurb }}</p>
+    {% if not full and b.praise %}<blockquote class="praise short"><p>&ldquo;{{ b.praise[0].q }}&rdquo;</p><footer>{{ b.praise[0].by }}, <span>{{ b.praise[0].role }}</span></footer></blockquote>{% endif %}
+    {% if full %}
+      <p class="contribs"><span>Writers</span> {{ b.contributors | join(", ") }}</p>
+      {% for p in b.praise %}<blockquote class="praise"><p>&ldquo;{{ p.q }}&rdquo;</p><footer>{{ p.by }}, <span>{{ p.role }}</span></footer></blockquote>{% endfor %}
+    {% endif %}
+    <p class="buy">{% for l in b.buy %}<a class="btn{% if not loop.first %} ghost{% endif %}" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+    {% if full and b.parish %}<p class="fine">{{ b.parish }}</p>{% endif %}
+  </div>
+</article>
+{%- endmacro -%}

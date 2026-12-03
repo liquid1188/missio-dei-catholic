@@ -11,18 +11,10 @@ kicker: About
     <dl>
       <dt>Founded by</dt><dd>Phillip Hadden and Jonathon Fessenden</dd>
       <dt>Status</dt><dd>Missio Dei Inc., a 501(c)(3) nonprofit</dd>
-      <dt>EIN</dt><dd>99-4190264</dd>
-      <dt>Readers</dt><dd>Over {{ site.subscribers }}</dd>
+            <dt>Readers</dt><dd>Over {{ site.subscribers }}</dd>
     </dl>
   </aside>
 </section>
-<section class="writers-full" id="writers">
-  <div class="wrap">
-    <div class="sec-head"><h2>The writers</h2><p>In their own words.</p></div>
-    <ul class="writer-grid">
-    {%- for w in writers | withPhoto %}
-      <li id="{{ w.slug }}" data-reveal><img src="{{ w.photo | url }}" alt="" width="400" height="400" loading="lazy"><div><h3>{{ w.name }}</h3>{% if w.bio %}<p>{{ w.bio }}</p>{% endif %}</div></li>
-    {%- endfor %}
-    </ul>
-  </div>
+<section class="wrap about-books">
+  <p class="more"><a href="{{ '/books/' | url }}#writers">Meet the writers behind the books</a></p>
 </section>

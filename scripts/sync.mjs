@@ -5,7 +5,6 @@ import fs from "node:fs";
 import sharp from "sharp";
 
 const SUBSTACK = "https://www.missiodeicatholic.org";
-const PODCAST = "https://api.substack.com/feed/podcast/292746.rss";
 const ETSY_RSS = "https://www.etsy.com/shop/Missiodeicatholic/rss";
 const UA = { "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36" };
 
@@ -27,55 +26,12 @@ async function step(name, fn) {
   try { await fn(); } catch (e) { log(`${name}: kept snapshot (${e.message})`); }
 }
 
-// 1. Newsletter posts and their cover images
+// 1. Latest newsletter posts
 await step("posts", async () => {
   const xml = await get(`${SUBSTACK}/feed`);
   if (!/<item>/.test(xml)) throw new Error("feed had no posts");
   fs.writeFileSync("source/feed.xml", xml);
-  let added = 0;
-  for (const it of items(xml)) {
-    const slug = tag(it, "link").replace(/\/$/, "").split("/").pop();
-    const img = (it.match(/<enclosure url="([^"]+)"[^>]*type="image/) || [])[1];
-    const out = `src/assets/covers/${slug}.webp`;
-    if (!img || fs.existsSync(out)) continue;
-    const buf = await get(decode(img), "buffer");
-    await sharp(buf).rotate().resize(1200, 800, { fit: "cover", position: sharp.strategy.attention }).webp({ quality: 80 }).toFile(out);
-    await sharp(buf).rotate().resize(480, 320, { fit: "cover", position: sharp.strategy.attention }).webp({ quality: 78 }).toFile(`src/assets/covers/${slug}-sm.webp`);
-    added++;
-  }
-  log(`posts: ${items(xml).length} in feed, ${added} new covers`);
-});
-
-// 2. Podcast episodes. Substack's podcast feed sometimes refuses cloud servers;
-// then new episodes are taken from the newsletter feed, which carries the audio too.
-await step("podcast", async () => {
-  const xml = await get(PODCAST).catch((e) => {
-    const eps = readJSON("src/_data/episodes.json");
-    const have = new Set(eps.map((x) => x.link));
-    const fresh = items(fs.readFileSync("source/feed.xml", "utf8"))
-      .filter((it) => /<enclosure[^>]+type="audio/.test(it) && !have.has(tag(it, "link")))
-      .map((it) => ({
-        title: tag(it, "title"), date: tag(it, "pubDate"), duration: "",
-        audio: (it.match(/<enclosure url="([^"]+)"[^>]*type="audio/) || [])[1],
-        link: tag(it, "link"), summary: text(tag(it, "description")).slice(0, 400), image: null,
-      }));
-    writeJSON("src/_data/episodes.json", [...fresh, ...eps].sort((a, b) => new Date(b.date) - new Date(a.date)));
-    log(`podcast: feed refused (${e.message}); added ${fresh.length} from the newsletter feed`);
-    return null;
-  });
-  if (xml === null) return;
-  const eps = items(xml).map((it) => ({
-    title: tag(it, "title"),
-    date: tag(it, "pubDate"),
-    duration: tag(it, "itunes:duration"),
-    audio: (it.match(/<enclosure url="([^"]+)"/) || [])[1],
-    link: tag(it, "link"),
-    summary: text(tag(it, "description")).slice(0, 400),
-    image: (it.match(/<itunes:image href="([^"]+)"/) || [])[1] || null,
-  })).filter((e) => e.audio);
-  if (!eps.length) throw new Error("no episodes");
-  writeJSON("src/_data/episodes.json", eps);
-  log(`podcast: ${eps.length} episodes`);
+  log(`posts: ${items(xml).length} in feed`);
 });
 
 // 3. Writers: new contributors and updated bios. Hand-cropped photos are kept.

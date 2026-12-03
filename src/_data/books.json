@@ -1,0 +1,97 @@
+[
+ {
+  "slug": "crown-of-roses",
+  "title": "The Crown of Roses",
+  "subtitle": "Devotion to the Blessed Virgin Mary",
+  "year": "2025",
+  "cover": "/assets/books/crown-of-roses.jpg",
+  "w": 720,
+  "h": 1010,
+  "foreword": "Fr. Gregory Pine, O.P.",
+  "note": "With an imprimatur from the Archbishop of Denver",
+  "blurb": "The history, power, and spiritual fruit of the Rosary, written for modern Catholics in light of the Church's teaching and tradition. A companion for Eucharistic Adoration and daily prayer.",
+  "contributors": [
+   "Andrew McGovern, Th.D.",
+   "Joseph Tuttle",
+   "Christina M. Sorrentino",
+   "Jenny duBay",
+   "John Tuttle"
+  ],
+  "buy": [
+   {
+    "label": "Buy the paperback",
+    "url": "https://www.etsy.com/listing/4365444629",
+    "where": "Etsy"
+   },
+   {
+    "label": "Kindle",
+    "url": "https://www.amazon.com/dp/B0FPPGMJT9"
+   }
+  ],
+  "parish": "For parish and adoration chapel orders, write to Jonathon at jfessenden@missiodeicatholic.com. Discounts are available.",
+  "praise": [
+   {
+    "q": "I pray with it every day. When I finish it, I start over again.",
+    "by": "Theresa D.",
+    "role": "reader review on Etsy"
+   }
+  ]
+ },
+ {
+  "slug": "eucharistic-revival-project",
+  "title": "The Eucharistic Revival Project",
+  "subtitle": "",
+  "year": "2023",
+  "cover": "/assets/books/eucharistic-revival.jpg",
+  "w": 720,
+  "h": 1079,
+  "editors": "Phillip Hadden and Jonathon Fessenden",
+  "foreword": "Rev. Dennis J. Billy, C.Ss.R.",
+  "publisher": "En Route Books and Media",
+  "blurb": "Missio Dei's response to the call to rediscover the real and loving presence of the Lord in the Eucharist. Ten writers on the history, prophecy, and present-day miracle of Christ in the Blessed Sacrament.",
+  "contributors": [
+   "Phillip Hadden",
+   "Kaleb Hammond",
+   "Chantal LaFortune",
+   "Fr. Chris Pietraszko",
+   "Dr. Joseph J. Plaud",
+   "Fr. Dominic Rankin",
+   "Christina M. Sorrentino",
+   "Kelly Ann Tallent",
+   "John Tuttle",
+   "Joseph Tuttle"
+  ],
+  "buy": [
+   {
+    "label": "Buy the paperback",
+    "url": "https://www.amazon.com/dp/B0CFZJM85L",
+    "where": "Amazon"
+   },
+   {
+    "label": "Kindle",
+    "url": "https://www.amazon.com/dp/B0CG5C66QX"
+   },
+   {
+    "label": "En Route Books",
+    "url": "https://enroutebooksandmedia.com/eucharisticrevival/"
+   }
+  ],
+  "praise": [
+   {
+    "q": "This book provides an enjoyable, reflective encounter with the Real Presence of Christ in our everyday Eucharistic celebrations.",
+    "by": "Dan Burke",
+    "role": "Avila Institute for Spiritual Formation"
+   },
+   {
+    "q": "A feast for the mind, heart, and soul.",
+    "by": "Kevin Vost, Psy.D.",
+    "role": "Author of Memorize the Faith!"
+   },
+   {
+    "q": "I enthusiastically recommend reading and reflection upon the essays contained within this gem of a book.",
+    "by": "Very Rev. Peter S. Kucer, MSA, STD",
+    "role": "President-Rector, Holy Apostles College and Seminary"
+   }
+  ]
+ }
+]

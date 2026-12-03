@@ -1,0 +1,24 @@
+---
+layout: page.njk
+title: The books
+section: books
+kicker: Missio Dei books
+intro: Every Missio Dei book is written together by the writers of the newsletter.
+---
+{%- from "book.njk" import book -%}
+<section class="wrap list-wrap book-list full">
+  {%- for b in books %}{{ book(b, true) }}{% endfor %}
+</section>
+<section class="writers-full" id="writers">
+  <div class="wrap">
+    <div class="sec-head"><h2>The writers</h2><p>The priests, teachers, and parents who wrote the books.</p></div>
+    <ul class="writer-grid">
+    {%- for a in authors %}
+      <li data-reveal>
+        {% if a.photo %}<img src="{{ a.photo | url }}" alt="" width="400" height="400" loading="lazy">{% else %}<span class="initials" aria-hidden="true">{{ a.initials }}</span>{% endif %}
+        <div><h3>{{ a.name }}</h3><p class="w-books">{% if a.editor %}Editor, {% endif %}{{ a.books | join(" and ") }}</p>{% if a.bio %}<p>{{ a.bio }}</p>{% endif %}</div>
+      </li>
+    {%- endfor %}
+    </ul>
+  </div>
+</section>

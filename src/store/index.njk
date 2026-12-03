@@ -1,9 +1,9 @@
 ---
 layout: page.njk
-title: Missio Dei Store
+title: The Missio Dei shop
 section: store
 kicker: Gifts of faith
-intro: Handmade rosaries, Latin Mass veils, holy cards, and books. Free shipping on orders over $35, and every purchase supports the ministry.
+intro: Handmade rosaries, veils, holy cards, and books. Orders go through the Missio Dei Etsy shop, and every purchase supports the ministry.
 ---
 <section class="wrap list-wrap">
   <ul class="store-grid">
@@ -13,9 +13,9 @@ intro: Handmade rosaries, Latin Mass veils, holy cards, and books. Free shipping
       <p class="kind">{{ s.cat }}</p>
       <h2>{{ s.title }}</h2>
       <p class="s-desc">{{ s.desc }}</p>
-      <p class="s-buy"><span class="s-price">${{ s.price }}</span>{% if s.was %}<s>${{ s.was }}</s>{% endif %}<a class="btn" href="{{ s.url }}">Buy</a></p>
+      <p class="s-buy"><span class="s-price">${{ s.price }}</span>{% if s.was %}<s>${{ s.was }}</s>{% endif %}<a class="btn" href="{{ s.url }}">Buy on Etsy</a></p>
     </li>
   {%- endfor %}
   </ul>
-  <p class="fine">Orders are filled through the Missio Dei Etsy shop.</p>
+  <p class="more"><a href="{{ site.store }}">Visit the shop on Etsy</a></p>
 </section>
