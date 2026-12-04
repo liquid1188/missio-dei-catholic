@@ -385,7 +385,10 @@ audio{width:100%;max-width:420px;height:40px}
 .brand .lockup{width:56px;height:56px;color:#fff;flex:none}
 .foot-lockup{width:120px;height:auto;color:var(--gold);display:block}
 .facts .lockup{width:100%;max-width:260px;height:auto;color:var(--night);display:block;margin:0 auto 20px}
-.give-wrap{padding:64px 0 88px;max-width:760px}
+.give-wrap{padding:64px 0 88px}
+.give-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.give-grid{grid-template-columns:1fr}}
 .give-box{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--crimson);padding:36px 40px}
 .give-box h2{font:800 32px/1.1 var(--display);color:var(--lapis);margin:0 0 12px}
 .nav .nav-give[aria-current]{color:var(--night)!important;background:var(--gold)}
+.give-grid > .give-box{margin:0;align-self:stretch}

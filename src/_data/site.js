@@ -1,6 +1,8 @@
 export default {
   name: "Missio Dei",
   fullName: "Missio Dei Catholic Publishing",
+  give: "https://donorbox.org/missio-dei-evangelization-fund",
+  email: "jfessenden@missiodeicatholic.com",
   description: "A nonprofit Catholic ministry dedicated to proclaiming the good news of Jesus Christ and teaching good & intelligent Catholic catechesis.",
   substack: "https://www.missiodeicatholic.org",
   subscribe: "https://www.missiodeicatholic.org/subscribe",
