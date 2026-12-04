@@ -23,7 +23,8 @@
       <a href="{{ '/books/' | url }}"{% if section == 'books' %} aria-current="page"{% endif %}>Books</a>
       <a href="{{ '/writers/' | url }}"{% if section == 'writers' %} aria-current="page"{% endif %}>Writers</a>
       <a href="{{ '/about/' | url }}"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
-      <a class="nav-sub" href="{{ site.substack }}">Substack</a>
+      <a href="{{ site.substack }}">Substack</a>
+      <a class="nav-give" href="{{ '/give/' | url }}"{% if section == 'give' %} aria-current="page"{% endif %}>Give</a>
     </nav>
   </div>
 </header>
@@ -37,7 +38,7 @@
       <p class="foot-note">Missio Dei Inc. is a 501(c)(3) nonprofit Catholic ministry.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
-      <a href="{{ '/books/' | url }}">Books</a><a href="{{ '/writers/' | url }}">Writers</a><a href="{{ '/about/' | url }}">About</a><a href="{{ site.substack }}">Substack</a>
+      <a href="{{ '/books/' | url }}">Books</a><a href="{{ '/writers/' | url }}">Writers</a><a href="{{ '/about/' | url }}">About</a><a href="{{ site.substack }}">Substack</a><a href="{{ '/give/' | url }}">Give</a>
     </nav>
     <p class="foot-verse">&ldquo;Go ye into the whole world, and preach the gospel to every creature.&rdquo; <span>Mark 16:15</span></p>
   </div>
