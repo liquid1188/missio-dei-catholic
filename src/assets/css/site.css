@@ -127,19 +127,8 @@ audio{width:100%;max-width:420px;height:40px}
 .faces span{font:500 17px/1.2 var(--display)}
 .faces a:hover span{color:var(--crimson)}
 
-/* Store band */
-.store-band{background:#e9e2d2;padding:88px 0}
-.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.shelf a{display:block;text-decoration:none;color:var(--ink)}
-.shelf img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:12px;background:#fff}
-.s-title{display:block;font:700 19px/1.2 var(--display)}
-.s-price{font:500 16px var(--text);color:var(--crimson)}
 
-/* Give band */
-.give-band{background:var(--crimson);color:#fbefe6;padding:56px 0}
-.give-grid{display:flex;align-items:center;justify-content:space-between;gap:40px}
-.give-band h2{font:800 34px/1.1 var(--display);margin:0 0 8px;color:#fff}
-.give-band p{margin:0;max-width:60ch}
+
 .btn{display:inline-block;background:var(--crimson);color:#fff;text-decoration:none;font:700 17px/1 var(--display);padding:14px 22px;border-radius:2px}
 .btn:hover{background:#7f141a}
 .btn.gold{background:var(--gold);color:var(--night);white-space:nowrap}
@@ -220,7 +209,7 @@ audio{width:100%;max-width:420px;height:40px}
 .s-buy .s-price{font:700 20px var(--display);color:var(--ink)}
 .s-buy s{color:#8a8070;font-size:15px}
 .s-buy .btn{margin-left:auto;padding:10px 18px}
-.fine{font-size:14px;color:#6a6152;margin-top:36px}
+.fine{font-size:14px;color:#6a6152;margin-top:12px}
 /* Give page */
 .give-page{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:56px;padding-top:48px;padding-bottom:88px}
 .give-form{border:2px dashed var(--rule);padding:48px;min-height:300px;display:flex;align-items:center}
@@ -282,7 +271,6 @@ audio{width:100%;max-width:420px;height:40px}
   .postlist li{grid-template-columns:1fr;gap:14px}
   .writer-grid{grid-template-columns:1fr}
   .store-grid{grid-template-columns:1fr}
-  .give-grid{flex-direction:column;align-items:flex-start}
   .inline-join{padding:26px 22px}
   .pod-top{flex-direction:column;align-items:flex-start}
   .wrap-narrow{padding:0 20px}
@@ -385,10 +373,64 @@ audio{width:100%;max-width:420px;height:40px}
 .brand .lockup{width:56px;height:56px;color:#fff;flex:none}
 .foot-lockup{width:120px;height:auto;color:var(--gold);display:block}
 .facts .lockup{width:100%;max-width:260px;height:auto;color:var(--night);display:block;margin:0 auto 20px}
-.give-wrap{padding:64px 0 88px}
-.give-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media (max-width:760px){.give-grid{grid-template-columns:1fr}}
-.give-box{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--crimson);padding:36px 40px}
-.give-box h2{font:800 32px/1.1 var(--display);color:var(--lapis);margin:0 0 12px}
 .nav .nav-give[aria-current]{color:var(--night)!important;background:var(--gold)}
-.give-grid > .give-box{margin:0;align-self:stretch}
+
+/* Focus and button states */
+.btn:focus-visible,.nav a:focus-visible,.more a:focus-visible,.mast-give:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:active{transform:translateY(1px)}
+.btn.gold:hover{background:#e2bd66}
+.mast-give{display:none}
+@media (max-width:960px){
+  .mast-row{gap:10px}
+  .mast-give{display:inline-block;margin-left:auto;background:var(--gold);color:var(--night);font:700 16px/1 var(--display);padding:12px 16px;border-radius:2px;text-decoration:none}
+}
+
+/* Give page */
+.give-hero{background:var(--night);color:#e9e3d3;padding:64px 0 72px;border-bottom:3px solid var(--gold)}
+.give-hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.give-hero h1{font:800 clamp(40px,5vw,64px)/1.04 var(--display);color:#fff;margin:6px 0 18px;text-wrap:balance}
+.give-hero .lede{max-width:52ch;margin:0 0 26px}
+.give-hero .btn{font-size:19px;padding:17px 28px}
+.give-covers{position:relative;height:340px}
+.give-covers img{position:absolute;width:44%;box-shadow:0 26px 50px -18px rgba(0,0,0,.8),0 0 0 1px rgba(210,168,74,.35)}
+.give-covers img:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}
+.give-covers img:nth-child(2){left:28%;top:0;z-index:2}
+.give-covers img:nth-child(3){right:0;top:34px;transform:rotate(6deg)}
+.give-main{padding:64px 0}
+.give-ways{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;align-items:start}
+.give-online{background:#fff;border-top:4px solid var(--crimson);padding:36px 40px;box-shadow:0 18px 40px -28px rgba(13,29,54,.5)}
+.give-online h2{font:800 34px/1.1 var(--display);color:var(--lapis);margin:0 0 10px}
+.give-online .btn{font-size:19px;padding:17px 30px;margin:8px 0 0}
+.trust{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:15px;color:#4a4337}
+.trust b{color:var(--ink)}
+.give-check{padding:24px 0 0 4px}
+.give-check h3{font:700 22px/1.2 var(--display);color:var(--lapis);margin:0 0 8px}
+.give-check p{font-size:16px;margin:0 0 8px}
+.supports{background:#e8e1d0;padding:64px 0}
+.supports h2,.fruits h2{font:800 clamp(28px,3vw,38px)/1.1 var(--display);color:var(--lapis);margin:0 0 28px}
+.support-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;list-style:none;margin:0;padding:0}
+.support-cols li{border-top:2px solid var(--gold);padding-top:16px}
+.support-cols h3{font:700 22px/1.2 var(--display);margin:0 0 6px;color:var(--ink)}
+.support-cols p{margin:0;font-size:17px}
+.fruits{padding:64px 0}
+.fruit-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.fruit-list img{width:100%;max-width:200px;aspect-ratio:2/3;object-fit:cover;box-shadow:0 18px 36px -16px rgba(13,29,54,.5)}
+.fruit-list h3{font:700 21px/1.2 var(--display);margin:16px 0 4px}
+.fruit-list h3 a{color:var(--lapis);text-decoration:none}
+.fruit-list p{font-size:16px;margin:0}
+.give-close{background:var(--night);color:#e9e3d3;padding:56px 0;text-align:center}
+.give-close p{font:italic 500 24px/1.4 var(--display);max-width:44ch;margin:0 auto 22px;color:#fff}
+@media (max-width:960px){
+  .give-hero .wrap{grid-template-columns:1fr}
+  .give-covers{display:none}
+  .give-ways{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .give-hero{padding:40px 0 48px}
+  .give-hero .btn,.give-online .btn,.give-close .btn{display:block;text-align:center}
+  .give-online{padding:26px 22px}
+  .trust{grid-template-columns:1fr}
+  .support-cols,.fruit-list{grid-template-columns:1fr;gap:28px}
+  .fruit-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+  .fruit-list h3{margin-top:0}
+}

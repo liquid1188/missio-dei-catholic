@@ -18,6 +18,7 @@
 <header class="masthead">
   <div class="wrap mast-row">
     <a class="brand" href="{{ '/' | url }}">{{ lockup('white','hd','seal-mark') }}<span>Missio Dei<small>Catholic Publishing</small></span></a>
+    <a class="mast-give" href="{{ '/give/' | url }}">Give</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
     <nav id="nav" class="nav" aria-label="Main">
       <a href="{{ '/books/' | url }}"{% if section == 'books' %} aria-current="page"{% endif %}>Books</a>
@@ -35,7 +36,7 @@
   <div class="wrap foot-row">
     <div>
       <p class="foot-name">{{ lockup('gold','ft','foot-lockup') }}</p>
-      <p class="foot-note">Missio Dei Inc. is a 501(c)(3) nonprofit Catholic ministry.</p>
+      <p class="foot-note">Missio Dei Catholic Inc. is a 501(c)(3) nonprofit Catholic apostolate.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="{{ '/books/' | url }}">Books</a><a href="{{ '/writers/' | url }}">Writers</a><a href="{{ '/about/' | url }}">About</a><a href="{{ site.substack }}">Substack</a><a href="{{ '/give/' | url }}">Give</a>
