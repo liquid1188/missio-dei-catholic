@@ -93,5 +93,46 @@
     "role": "President-Rector, Holy Apostles College and Seminary"
    }
   ]
+ },
+ {
+  "slug": "world-between-worlds",
+  "title": "World Between Worlds",
+  "subtitle": "A Novel Based on the Early Life of Caterina, the Mystic of Siena",
+  "year": "2024",
+  "cover": "/assets/books/world-between-worlds.jpg",
+  "w": 720,
+  "h": 1080,
+  "author": "Jenny duBay",
+  "publisher": "En Route Books and Media",
+  "blurb": "A novel of St. Catherine of Siena. Set in the tumultuous fourteenth century, it follows Caterina from her first vision at the age of six, through mystical seclusion, to her growing influence in a city torn by political chaos and a Church in disarray.",
+  "contributors": [
+   "Jenny duBay"
+  ],
+  "buy": [
+   {
+    "label": "Buy the paperback",
+    "url": "https://www.etsy.com/listing/4393312836"
+   },
+   {
+    "label": "Amazon",
+    "url": "https://www.amazon.com/dp/B0F4KS7VDZ"
+   },
+   {
+    "label": "Kindle",
+    "url": "https://www.amazon.com/dp/B0F48ZPBT2"
+   }
+  ],
+  "praise": [
+   {
+    "q": "Highly recommended for readers interested in exploring and imaging the role of women and religious life in medieval Italian history through the narrative power of fiction.",
+    "by": "Karen Bordonaro",
+    "role": "Historical Novel Society"
+   },
+   {
+    "q": "As a Lay Dominican, I found this novel profoundly moving, rooted in truth, luminous with faith, and echoing our charism of veritas. A beautiful, contemplative journey through Caterina's early soul.",
+    "by": "Dr. Sebastian Mahfood, OP",
+    "role": "President, En Route Books and Media"
+   }
+  ]
  }
 ]

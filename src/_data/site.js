@@ -1,6 +1,6 @@
 export default {
   name: "Missio Dei",
-  fullName: "Missio Dei Catholic",
+  fullName: "Missio Dei Catholic Publishing",
   description: "A nonprofit Catholic ministry dedicated to proclaiming the good news of Jesus Christ and teaching good & intelligent Catholic catechesis.",
   substack: "https://www.missiodeicatholic.org",
   subscribe: "https://www.missiodeicatholic.org/subscribe",

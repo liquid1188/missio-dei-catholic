@@ -2,17 +2,19 @@
 layout: base.njk
 permalink: /
 ---
-{%- from "book.njk" import book -%}
+{%- set cor = books[0] %}
 <section class="hero">
   <div class="wrap hero-grid">
-        <div class="hero-text" data-reveal>
-      <p class="eyebrow">Missio Dei Catholic</p>
-      <h1>Books for prayer and study</h1>
-      <p class="lede">Missio Dei publishes Catholic books written together by its team of writers, on the Eucharist, the Rosary, and the life of prayer.</p>
-      <p class="hero-buy"><a class="btn gold" href="#h-books">See the books</a><a class="btn ghost light" href="{{ '/writers/' | url }}">Meet the writers</a></p>
+    <div class="hero-text" data-reveal>
+      <p class="eyebrow">Latest release</p>
+      <h1>{{ cor.title }}</h1>
+      <p class="verse">{{ cor.subtitle }}<cite>Foreword by {{ cor.foreword }}</cite></p>
+      <p class="lede">{{ cor.blurb }}</p>
+      <p class="hero-buy">{% for l in cor.buy %}<a class="btn{% if loop.first %} gold{% else %} ghost light{% endif %}" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+      <p class="hero-note">{{ cor.note }}.</p>
     </div>
-    <div class="hero-covers" data-reveal>
-      {%- for b in books %}<a href="#{{ b.slug }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}"{% if loop.first %} fetchpriority="high"{% endif %}></a>{% endfor %}
+    <div class="hero-book" data-reveal>
+      <a href="{{ ('/books/#' + cor.slug) | url }}"><img src="{{ cor.cover | url }}" alt="Cover of {{ cor.title }}" width="{{ cor.w }}" height="{{ cor.h }}" fetchpriority="high"></a>
     </div>
   </div>
 </section>
@@ -20,13 +22,30 @@ permalink: /
 <section class="books-band" aria-labelledby="h-books">
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <h2 id="h-books">The books</h2>
-      <p>Written together by the Missio Dei writers, for parishes, study groups, and personal prayer.</p>
+      <h2 id="h-books">Our books</h2>
+      <p>Catholic books from the Missio Dei writers, for parishes, study groups, and personal prayer.</p>
     </div>
-    <div class="book-list">
-      {%- for b in books %}{{ book(b) }}{% endfor %}
+    <ul class="book-grid">
+      {%- for b in books %}
+      <li data-reveal>
+        <a class="bg-cover" href="{{ ('/books/#' + b.slug) | url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}" loading="lazy"></a>
+        <h3><a href="{{ ('/books/#' + b.slug) | url }}">{{ b.title }}</a></h3>
+        <p class="bg-by">{% if b.author %}{{ b.author }}{% else %}The Missio Dei writers{% endif %}</p>
+        <p class="bg-links"><a class="btn" href="{{ b.buy[0].url }}">{{ b.buy[0].label }}</a></p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="about-band" aria-labelledby="h-about">
+  <div class="wrap about-row" data-reveal>
+    <img src="{{ '/assets/brand/etsy-seal-500.jpg' | url }}" alt="" width="500" height="500" loading="lazy">
+    <div>
+      <h2 id="h-about">Missio Dei Catholic Publishing</h2>
+      <p>Missio Dei is a community of Catholic writers, priests, teachers, and parents. This is the home for the books they publish, together and on their own.</p>
+      <p class="more"><a href="{{ '/writers/' | url }}">Meet the writers</a> <a href="{{ '/about/' | url }}">About Missio Dei</a></p>
     </div>
-    <p class="more"><a href="{{ '/writers/' | url }}">Meet the writers behind the books</a></p>
   </div>
 </section>
 
