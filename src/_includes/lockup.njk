@@ -1,0 +1,8 @@
+{#- The Missio Dei seal with PUBLISHING along the bottom of the ring. tone: white, gold or navy -#}
+{%- macro lockup(tone="white", uid="a", cls="") -%}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 382 383" class="lockup {{ cls }}" role="img" aria-label="Missio Dei Catholic Publishing">
+  <image href="{{ ('/assets/brand/seal-' + tone + '.png') | url }}" width="382" height="383"/>
+  <path id="arc-{{ uid }}" d="M38.3,272.7 A173,173 0 0 0 343.7,272.7" fill="none"/>
+  <text fill="currentColor" font-family="Alegreya SC, serif" font-weight="700" font-size="33" letter-spacing="7" text-anchor="middle"><textPath href="#arc-{{ uid }}" startOffset="50%">PUBLISHING</textPath></text>
+</svg>
+{%- endmacro -%}

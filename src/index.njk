@@ -2,6 +2,7 @@
 layout: base.njk
 permalink: /
 ---
+{%- from "lockup.njk" import lockup -%}
 {%- set cor = books[0] %}
 <section class="hero">
   <div class="wrap hero-grid">
@@ -40,7 +41,7 @@ permalink: /
 
 <section class="about-band" aria-labelledby="h-about">
   <div class="wrap about-row" data-reveal>
-    <img src="{{ '/assets/brand/etsy-seal-500.jpg' | url }}" alt="" width="500" height="500" loading="lazy">
+    {{ lockup('navy','ab','about-lockup') }}
     <div>
       <h2 id="h-about">Missio Dei Catholic Publishing</h2>
       <p>Missio Dei is a community of Catholic writers, priests, teachers, and parents. This is the home for the books they publish, together and on their own.</p>

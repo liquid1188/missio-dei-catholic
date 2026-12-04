@@ -4,10 +4,11 @@ title: What is Missio Dei?
 section: about
 kicker: About
 ---
+{%- from "lockup.njk" import lockup -%}
 <section class="wrap about-grid">
   <div class="prose letter">{{ aboutLetter.html | safe }}</div>
   <aside class="facts">
-    <img src="{{ '/assets/brand/seal-640.webp' | url }}" alt="" width="640" height="640" loading="lazy">
+    {{ lockup('navy','abp','about-lockup') }}
     <dl>
       <dt>Founded by</dt><dd>Phillip Hadden and Jonathon Fessenden</dd>
       <dt>Books</dt><dd>{{ books.length }} published</dd>
