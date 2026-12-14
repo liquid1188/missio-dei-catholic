@@ -87,10 +87,15 @@
  {
   "name": "Andrew McGovern, Th.D.",
   "slug": "andrew-mcgovern-th-d",
-  "bio": "Doctor of Theology, Catholic Theologian, Thomist. Professor of Spiritual Theology. Husband of one and Father of eight. Devotee of Garrigou. Currently writing: The Interior Life of the Blessed Virgin Mary.",
+  "bio": "Dr. Andrew McGovern is a Theologian, Professor, and Retreat Master in the Thomist tradition. He specializes in Spiritual Theology, bringing together the Thomistic and Sanjuanist schools of Mystical Theology according to the thought of Fr. Reginald Garrigou-Lagrange. He holds a BA in Theology and Philosophy, an MTS, and a Th.D. in Systematic Theology. He teaches formation for the Permanent Diaconate and Marriage Prep for the Archdiocese of Atlanta and High School Theology at St. Mary’s Academy in Fayetteville, Ga. He also serves on the Board of Directors and is a writer for Missio Dei Catholic. He is married to his wife of 15 years, Kristina; together they have 8 children.",
   "photo": "/assets/writers/andrew-mcgovern-th-d.jpg",
   "handle": "athomist",
-  "art": true
+  "bioLinks": [
+   {
+    "text": "Read his theological writings on Substack",
+    "url": "https://substack.com/@athomist"
+   }
+  ]
  },
  {
   "name": "Phillip Hadden",

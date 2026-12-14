@@ -434,3 +434,4 @@ audio{width:100%;max-width:420px;height:40px}
   .fruit-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
   .fruit-list h3{margin-top:0}
 }
+.w-link{margin:6px 0 0!important;font-size:15px}.w-link a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}

@@ -11,7 +11,7 @@ intro: The priests, teachers, and parents behind the Missio Dei books.
     {%- for a in authors %}
       <li data-reveal>
         {% if a.photo %}<img src="{{ a.photo | url }}" alt="" width="400" height="400" loading="lazy">{% else %}<span class="initials" aria-hidden="true">{{ a.initials }}</span>{% endif %}
-        <div><h3>{{ a.name }}</h3><p class="w-books">{% if a.editor %}Editor, {% endif %}{{ a.books | join(" and ") }}</p>{% if a.bio %}<p>{{ a.bio }}</p>{% endif %}</div>
+        <div><h3>{{ a.name }}</h3><p class="w-books">{% if a.editor %}Editor, {% endif %}{{ a.books | join(" and ") }}</p>{% if a.bio %}<p>{{ a.bio }}</p>{% endif %}{% for l in a.bioLinks %}<p class="w-link"><a href="{{ l.url }}" rel="noopener">{{ l.text }}</a></p>{% endfor %}</div>
       </li>
     {%- endfor %}
     </ul>
