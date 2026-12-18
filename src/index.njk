@@ -15,7 +15,7 @@ permalink: /
       <p class="hero-note">{{ cor.note }}.</p>
     </div>
     <div class="hero-book" data-reveal>
-      <a href="{{ ('/books/#' + cor.slug) | url }}"><img src="{{ cor.cover | url }}" alt="Cover of {{ cor.title }}" width="{{ cor.w }}" height="{{ cor.h }}" fetchpriority="high"></a>
+      <a href="{{ ('/books/#' + cor.slug) | url }}"><img src="{{ cor.cover | url }}" alt="Cover of {{ cor.title }}" {% if cor.w %}width="{{ cor.w }}" height="{{ cor.h }}"{% endif %} fetchpriority="high"></a>
     </div>
   </div>
 </section>
@@ -29,7 +29,7 @@ permalink: /
     <ul class="book-grid">
       {%- for b in books %}
       <li data-reveal>
-        <a class="bg-cover" href="{{ ('/books/#' + b.slug) | url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}" loading="lazy"></a>
+        <a class="bg-cover" href="{{ ('/books/#' + b.slug) | url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" {% if b.w %}width="{{ b.w }}" height="{{ b.h }}"{% endif %} loading="lazy"></a>
         <h3><a href="{{ ('/books/#' + b.slug) | url }}">{{ b.title }}</a></h3>
         <p class="bg-by">{% if b.author %}{{ b.author }}{% else %}The Missio Dei writers{% endif %}</p>
         <p class="bg-links"><a class="btn" href="{{ b.buy[0].url }}">{{ b.buy[0].label }}</a></p>
