@@ -2,11 +2,18 @@ backend:
   name: github
   repo: liquid1188/missio-dei-catholic
   branch: main
+  commit_messages:
+    create: "Editor: add {{collection}} {{slug}}"
+    update: "Editor: update {{slug}}"
+    delete: "Editor: remove {{slug}}"
+    uploadMedia: "Editor: upload {{path}}"
+    deleteMedia: "Editor: delete {{path}}"
 media_folder: src/assets/books
 public_folder: /assets/books
 collections:
   - name: site
     label: Website
+    description: "Books, writers and the About letter. A saved change is on the site in about two minutes. Made a mistake? Open Site history to bring back any earlier version. Plain-words help is under Help."
     files:
       - name: books
         label: Books
@@ -17,23 +24,25 @@ collections:
             label_singular: Book
             widget: list
             root: true
+            collapsed: true
+            hint: "The first book in the list is the one featured at the top of the home page. Use the arrows to reorder."
             summary: "{{title}}"
             fields:
               - { name: title, label: Title }
               - { name: subtitle, label: Subtitle, required: false }
               - { name: slug, label: Short name for the link, hint: "Lowercase words joined by dashes, for example crown-of-roses. Do not change it once the book is up." }
-              - { name: year, label: Year, required: false }
+              - { name: year, label: Year, required: false, hint: "The year it was published, for example 2026." }
               - { name: cover, label: Cover image, widget: image, media_folder: /src/assets/books, public_folder: /assets/books }
               - { name: author, label: Author (for a book with one author), required: false }
               - { name: editors, label: Editors, required: false, hint: "For example: Jonathon Fessenden and Chantal LaFortune" }
               - { name: foreword, label: Foreword by, required: false }
               - { name: note, label: Short note, required: false, hint: "For example: With an imprimatur from the Archbishop of Denver" }
-              - { name: publisher, label: Publisher, required: false }
+              - { name: publisher, label: Publisher, required: false, hint: "Leave empty for a book Missio Dei published itself. For a book with another publisher, write its name, for example En Route Books and Media." }
               - { name: blurb, label: Description, widget: text }
               - { name: contributors, label: Contributors, required: false, widget: list, field: { name: name, label: Name }, hint: "Each writer listed here appears on the Writers page." }
-              - { name: buy, label: Where to buy, widget: list, summary: "{{label}}", fields: [ { name: label, label: Button text }, { name: url, label: Link }, { name: where, label: Store name, required: false } ] }
+              - { name: buy, label: Where to buy, widget: list, summary: "{{label}}", hint: "The first one is the main button. Add more for Kindle, Amazon or another store.", fields: [ { name: label, label: Button text, default: Buy the paperback, hint: "For example: Buy the paperback, Kindle, Amazon." }, { name: url, label: Link }, { name: where, label: Store name, required: false, default: Etsy } ] }
               - { name: parish, label: Parish and bulk orders note, required: false, widget: text }
-              - { name: praise, label: Praise, required: false, widget: list, summary: "{{by}}", fields: [ { name: q, label: Quote, widget: text }, { name: by, label: Who said it }, { name: role, label: Their role, required: false } ] }
+              - { name: praise, label: Praise, required: false, widget: list, summary: "{{by}}", fields: [ { name: q, label: Quote, widget: text }, { name: by, label: Who said it }, { name: role, label: Their role, required: false, default: reader review on Etsy, hint: "For example: reader review on Etsy, or the person's title." } ] }
               - { name: w, label: Cover width in pixels, widget: number, value_type: int, required: false }
               - { name: h, label: Cover height in pixels, widget: number, value_type: int, required: false }
       - name: writers
@@ -45,6 +54,8 @@ collections:
             label_singular: Writer
             widget: list
             root: true
+            collapsed: true
+            hint: "A writer shows on the Writers page once they are a contributor or editor of at least one book."
             summary: "{{name}}"
             fields:
               - { name: name, label: Name, hint: "Spell it the same way as in the book's contributor list, so the two match." }
