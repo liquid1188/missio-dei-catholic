@@ -12,7 +12,7 @@ section: give
       <a class="btn gold" href="{{ site.give }}">Make a gift</a>
     </div>
     <div class="give-covers" aria-hidden="true">
-      {%- for b in books %}<img src="{{ b.cover | url }}" alt="" width="{{ b.w }}" height="{{ b.h }}">{% endfor %}
+      {%- for b in books %}<img src="{{ b.cover | url }}" alt="" {% if b.w %}width="{{ b.w }}" height="{{ b.h }}"{% endif %}>{% endfor %}
     </div>
   </div>
 </section>
@@ -55,7 +55,7 @@ section: give
     <ul class="fruit-list">
       {%- for b in books %}
       <li>
-        <a href="{{ ('/books/#' + b.slug) | url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}" loading="lazy"></a>
+        <a href="{{ ('/books/#' + b.slug) | url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" {% if b.w %}width="{{ b.w }}" height="{{ b.h }}"{% endif %} loading="lazy"></a>
         <div><h3><a href="{{ ('/books/#' + b.slug) | url }}">{{ b.title }}</a></h3>
         <p>{% if b.note %}{{ b.note }}.{% elif b.editors %}Edited by {{ b.editors }}.{% elif b.author %}A novel by {{ b.author }}.{% endif %}</p></div>
       </li>

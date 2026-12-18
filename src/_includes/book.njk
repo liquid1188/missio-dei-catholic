@@ -1,7 +1,7 @@
 {#- One Missio Dei book: cover, credits, description, where to buy. -#}
 {%- macro book(b, full=false) -%}
 <article class="book" id="{{ b.slug }}">
-  <a class="book-cover" href="{{ b.buy[0].url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" width="{{ b.w }}" height="{{ b.h }}" loading="lazy"></a>
+  <a class="book-cover" href="{{ b.buy[0].url }}"><img src="{{ b.cover | url }}" alt="Cover of {{ b.title }}" {% if b.w %}width="{{ b.w }}" height="{{ b.h }}"{% endif %} loading="lazy"></a>
   <div class="book-text">
     <p class="kind">{{ b.year }}{% if b.publisher %} · {{ b.publisher }}{% endif %}</p>
     <h3>{{ b.title }}</h3>

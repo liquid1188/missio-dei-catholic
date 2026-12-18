@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: liquid1188/missio-dei-catholic
+  branch: main
+media_folder: src/assets/books
+public_folder: /assets/books
+collections:
+  - name: site
+    label: Website
+    files:
+      - name: books
+        label: Books
+        file: src/_data/books.json
+        fields:
+          - name: items
+            label: Books
+            label_singular: Book
+            widget: list
+            root: true
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title }
+              - { name: subtitle, label: Subtitle, required: false }
+              - { name: slug, label: Short name for the link, hint: "Lowercase words joined by dashes, for example crown-of-roses. Do not change it once the book is up." }
+              - { name: year, label: Year, required: false }
+              - { name: cover, label: Cover image, widget: image, media_folder: /src/assets/books, public_folder: /assets/books }
+              - { name: author, label: Author (for a book with one author), required: false }
+              - { name: editors, label: Editors, required: false, hint: "For example: Jonathon Fessenden and Chantal LaFortune" }
+              - { name: foreword, label: Foreword by, required: false }
+              - { name: note, label: Short note, required: false, hint: "For example: With an imprimatur from the Archbishop of Denver" }
+              - { name: publisher, label: Publisher, required: false }
+              - { name: blurb, label: Description, widget: text }
+              - { name: contributors, label: Contributors, required: false, widget: list, field: { name: name, label: Name }, hint: "Each writer listed here appears on the Writers page." }
+              - { name: buy, label: Where to buy, widget: list, summary: "{{label}}", fields: [ { name: label, label: Button text }, { name: url, label: Link }, { name: where, label: Store name, required: false } ] }
+              - { name: parish, label: Parish and bulk orders note, required: false, widget: text }
+              - { name: praise, label: Praise, required: false, widget: list, summary: "{{by}}", fields: [ { name: q, label: Quote, widget: text }, { name: by, label: Who said it }, { name: role, label: Their role, required: false } ] }
+              - { name: w, label: Cover width in pixels, widget: number, value_type: int, required: false }
+              - { name: h, label: Cover height in pixels, widget: number, value_type: int, required: false }
+      - name: writers
+        label: Writers
+        file: src/_data/writers.json
+        fields:
+          - name: items
+            label: Writers
+            label_singular: Writer
+            widget: list
+            root: true
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, hint: "Spell it the same way as in the book's contributor list, so the two match." }
+              - { name: slug, label: Short name, hint: "Lowercase words joined by dashes, for example jonathon-fessenden." }
+              - { name: bio, label: Bio, widget: text, required: false }
+              - { name: photo, label: Photo, widget: image, required: false, media_folder: /src/assets/writers, public_folder: /assets/writers }
+              - { name: art, label: "The picture is artwork, not a photo of the writer (show initials instead)", widget: boolean, required: false }
+              - { name: noPhoto, label: No photo, widget: boolean, required: false }
+              - { name: handle, label: Substack handle, required: false }
+              - { name: bioLinks, label: Links under the bio, required: false, widget: list, summary: "{{text}}", fields: [ { name: text, label: Link text }, { name: url, label: Link } ] }
+      - name: aboutLetter
+        label: About page letter
+        file: src/_data/aboutLetter.json
+        fields:
+          - { name: title, label: Heading }
+          - { name: html, label: Letter, widget: text, hint: "Each paragraph sits between <p> and </p>." }
