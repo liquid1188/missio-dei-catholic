@@ -10,5 +10,5 @@ export default {
   store: "https://www.etsy.com/shop/Missiodeicatholic",
   subscribers: "6,000",
   // Proposal: hidden from search engines and labelled until Missio Dei approves it.
-  setupMode: true,
+  setupMode: false,
 };
