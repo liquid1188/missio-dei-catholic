@@ -189,7 +189,7 @@ audio{width:100%;max-width:420px;height:40px}
 /* About */
 .about-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:64px;padding-top:56px;padding-bottom:72px}
 .letter{max-width:66ch}
-.facts{position:sticky;top:24px;align-self:start}
+.facts{align-self:start}
 .facts img{width:220px;border-radius:50%;margin-bottom:24px}
 .facts dl{margin:0}
 .facts dt{font:500 14px var(--caps);letter-spacing:.08em;color:var(--gold-ink)}
